@@ -132,6 +132,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   media_type: text/plain
 
     rmtn-all-text-hourly:
@@ -159,6 +160,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   media_type: text/plain
 
     rmtn-all-text-rolling:
@@ -186,6 +188,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   media_type: text/plain
 
     rmtn-surface:
@@ -213,6 +216,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   inspect_text: true
 
     rmtn-fcast:
@@ -240,6 +244,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   inspect_text: true
 
     rmtn-ua:
@@ -267,6 +272,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   inspect_text: true
 
     rmtn-warn:
@@ -293,6 +299,8 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/WARN/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0
 
     rmtn-anlz-climate:
         type: collection
@@ -319,6 +327,8 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/ANLZ_CLIMATE/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0
 
     rmtn-sat:
         type: collection
@@ -345,6 +355,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   inspect_text: true
 
     rmtn-radar:
@@ -371,6 +382,8 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/RADAR/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0
 
     rmtn-pic:
         type: collection
@@ -396,6 +409,8 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/PIC/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0
 
     rmtn-bufr:
         type: collection
@@ -422,6 +437,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   inspect_bufr: true
 
     rmtn-admin:
@@ -449,6 +465,7 @@ resources:
               id_field: id
               time_field: reference_time
               options:
+                  cache_ttl: 0
                   media_type: text/plain
 
     rmtn-grib2:
@@ -476,6 +493,8 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/GRIB2/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0
 
     rmtn-grib-extended:
         type: collection
@@ -502,3 +521,5 @@ resources:
               data: https://ra4-gifs.weather.gov/data/RMTN/GRIB_Extended/
               id_field: id
               time_field: reference_time
+              options:
+                  cache_ttl: 0

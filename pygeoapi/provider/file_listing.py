@@ -305,6 +305,15 @@ class FileListingProvider(BaseProvider):
         Stale data is returned immediately while a background thread
         refreshes it. Only the very first call (or ``force``) waits.
         """
+        if self.cache_ttl <= 0:
+            # caching disabled: every call waits for a current listing,
+            # unless another thread finished one while we waited for the lock
+            started = time.monotonic()
+            with self._st.lock:
+                snap = self._st.snapshot
+                if snap is None or snap[0] < started:
+                    snap = self._refresh()
+                return snap
         snap = self._st.snapshot
         if snap is not None and not force:
             if time.monotonic() - snap[0] > self.cache_ttl \
@@ -519,7 +528,8 @@ class FileListingProvider(BaseProvider):
 
     def _add_grib_info(self, feature, entry):
         """Read the GRIB file and add geometry/summary (best effort)"""
-        key = (entry['name'], entry['size'], self.inspect_grib)
+        key = (entry['name'], entry['size'], entry['modified'],
+               self.inspect_grib)
         info = self._st.grib_cache.get(key)
         if info is None:
             try:
@@ -535,7 +545,7 @@ class FileListingProvider(BaseProvider):
 
     def _add_bufr_info(self, feature, entry):
         """Decode the BUFR file and add station locations (best effort)"""
-        key = ('bufr', entry['name'], entry['size'])
+        key = ('bufr', entry['name'], entry['size'], entry['modified'])
         if key in self._st.grib_cache:
             info = self._st.grib_cache[key]
         else:
@@ -556,7 +566,7 @@ class FileListingProvider(BaseProvider):
         """Locate the reports in a WMO text bulletin (best effort)"""
         from pygeoapi.provider import wmo_text
 
-        key = ('text', entry['name'], entry['size'])
+        key = ('text', entry['name'], entry['size'], entry['modified'])
         if key in self._st.grib_cache:
             info = self._st.grib_cache[key]
         else:
@@ -845,7 +855,8 @@ class FileListingProvider(BaseProvider):
 
     def get(self, identifier, **kwargs):
         entry = self._get_snapshot()[1].get(identifier)
-        if entry is None:  # may be new since the last refresh
+        if entry is None and self.cache_ttl > 0:
+            # may be new since the last refresh
             entry = self._get_snapshot(force=True)[1].get(identifier)
         if entry is not None:
             feature = self._to_feature(entry)
